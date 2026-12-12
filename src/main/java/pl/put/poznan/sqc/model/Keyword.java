@@ -35,6 +35,11 @@ public enum Keyword {
         this.text = text;
     }
 
+    /**
+     * Zwraca tekst słowa kluczowego w notacji scenariusza.
+     *
+     * @return tekst słowa kluczowego, np. {@code "FOR EACH"}
+     */
     public String getText() {
         return text;
     }

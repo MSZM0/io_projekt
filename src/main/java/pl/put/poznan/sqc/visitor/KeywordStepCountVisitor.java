@@ -31,6 +31,10 @@ public class KeywordStepCountVisitor implements ScenarioVisitor {
     /** Liczba znalezionych do tej pory kroków ze słowem kluczowym. */
     private int keywordStepCount = 0;
 
+    /** Tworzy wizytatora z licznikiem ustawionym na zero. */
+    public KeywordStepCountVisitor() {
+    }
+
     /**
      * Odwiedza scenariusz. Sam scenariusz nie jest krokiem, więc nie zmienia licznika;
      * jego kroki zostaną odwiedzone osobno przez {@link Scenario#accept(ScenarioVisitor)}.
