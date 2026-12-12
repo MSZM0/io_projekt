@@ -1,0 +1,29 @@
+package pl.put.poznan.sqc.visitor;
+
+import pl.put.poznan.sqc.model.Scenario;
+import pl.put.poznan.sqc.model.Step;
+
+/**
+ * Interfejs wizytatora (wzorzec projektowy Wizytator) do analizy scenariusza
+ * i jego pod-scenariuszy. Każda funkcja analizy to osobna implementacja tego interfejsu.
+ * <p>
+ * Przechodzenie struktury realizują metody {@code accept} w klasach modelu:
+ * najpierw odwiedzany jest scenariusz, potem kolejno jego kroki,
+ * a każdy krok przed swoimi pod-krokami.
+ */
+public interface ScenarioVisitor {
+
+    /**
+     * Odwiedza scenariusz (wywoływane raz, przed odwiedzeniem kroków).
+     *
+     * @param scenario odwiedzany scenariusz
+     */
+    void visit(Scenario scenario);
+
+    /**
+     * Odwiedza krok (wywoływane dla każdego kroku na każdym poziomie zagnieżdżenia).
+     *
+     * @param step odwiedzany krok
+     */
+    void visit(Step step);
+}
