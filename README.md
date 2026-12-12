@@ -74,3 +74,64 @@ Powyższy przykład w formacie JSON:
   ]
 }
 ```
+
+Gotowy plik z tym przykładem: [docs/examples/dodanie-ksiazki.json](docs/examples/dodanie-ksiazki.json).
+
+## REST API
+
+Wszystkie endpointy przyjmują scenariusz w formacie JSON (metoda `POST`, nagłówek `Content-Type: application/json`) i zwracają wynik w formacie JSON. Domyślny adres: `http://localhost:8080`.
+
+| Endpoint | Funkcja | Przykładowa odpowiedź (dla „Dodanie książki”) |
+|----------|---------|-----------------------------------------------|
+| `POST /api/scenario/step-count` | liczba wszystkich kroków, łącznie z pod-scenariuszami | `{"stepCount": 13}` |
+| `POST /api/scenario/keyword-step-count` | liczba kroków zaczynających się od `IF`, `ELSE` lub `FOR EACH` | `{"keywordStepCount": 2}` |
+| `POST /api/scenario/steps-without-actor` | lista kroków, które nie zaczynają się od aktora (słowa kluczowe są pomijane) | `{"stepsWithoutActor": ["Wyświetla się formularz."]}` |
+| `POST /api/scenario/numbered-text` | scenariusz jako tekst z numeracją kroków | `{"numberedText": "Tytuł: Dodanie książki\n..."}` |
+
+Przykładowe wywołanie (z katalogu głównego projektu; w PowerShell zamiast `curl` użyj `curl.exe`):
+
+```
+curl -X POST -H "Content-Type: application/json" --data-binary "@docs/examples/dodanie-ksiazki.json" http://localhost:8080/api/scenario/keyword-step-count
+```
+
+Pole `numberedText` dla przykładu „Dodanie książki” zawiera:
+
+```
+Tytuł: Dodanie książki
+Aktorzy: Bibliotekarz
+Aktor systemowy: System
+
+1. Bibliotekarz wybiera opcje dodania nowej pozycji książkowej
+2. Wyświetla się formularz.
+3. Bibliotekarz podaje dane książki.
+4. IF: Bibliotekarz pragnie dodać egzemplarze książki
+  4.1. Bibliotekarz wybiera opcję definiowania egzemplarzy
+  4.2. System prezentuje zdefiniowane egzemplarze
+  4.3. FOR EACH egzemplarz:
+    4.3.1. Bibliotekarz wybiera opcję dodania egzemplarza
+    4.3.2. System prosi o podanie danych egzemplarza
+    4.3.3. Bibliotekarz podaje dane egzemplarza i zatwierdza.
+    4.3.4. System informuje o poprawnym dodaniu egzemplarza i prezentuje zaktualizowaną listę egzemplarzy.
+5. Bibliotekarz zatwierdza dodanie książki.
+6. System informuje o poprawnym dodaniu książki.
+```
+
+Błędny JSON w treści żądania kończy się odpowiedzią `400 Bad Request`.
+
+## Budowanie i uruchomienie
+
+Wymagania: JDK 11 lub nowszy, Maven.
+
+```
+mvn package
+java -jar target/io-project-architecture-0.1.jar
+```
+
+`mvn package` kompiluje projekt, tworzy plik jar w katalogu `target/` (nazwa zależy od `artifactId` i wersji w `pom.xml`) oraz generuje dokumentację Javadoc w `target/site/apidocs/index.html`.
+
+## Dokumentacja projektu
+
+- [Rejestr produktu](docs/product_backlog.md)
+- [Rejestr sprintu #1](docs/sprint_backlog.md)
+- [Plan Sprintu #1](docs/sprint1_plan.md)
+- [Zasady oceniania Sprintu #1](docs/sprint1_grading_rules.md)
