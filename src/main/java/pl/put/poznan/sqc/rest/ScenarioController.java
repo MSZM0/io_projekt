@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pl.put.poznan.sqc.model.Scenario;
+import pl.put.poznan.sqc.visitor.KeywordStepCountVisitor;
 import pl.put.poznan.sqc.visitor.StepCountVisitor;
 import pl.put.poznan.sqc.visitor.StepsWithoutActorVisitor;
 
@@ -44,6 +45,27 @@ public class ScenarioController {
 
         logger.info("Wynik step-count: {}", count);
         return Collections.singletonMap("stepCount", count);
+    }
+
+    /**
+     * Zwraca liczbę kroków (na dowolnym poziomie zagnieżdżenia) rozpoczynających się
+     * od słowa kluczowego IF, ELSE lub FOR EACH.
+     * <p>
+     * Przykładowa odpowiedź: {@code {"keywordStepCount": 2}}
+     *
+     * @param scenario scenariusz przesłany w treści żądania
+     * @return obiekt JSON z polem {@code keywordStepCount}
+     */
+    @PostMapping(value = "/keyword-step-count", produces = "application/json")
+    public Map<String, Integer> keywordStepCount(@RequestBody Scenario scenario) {
+        logger.info("Żądanie keyword-step-count dla scenariusza '{}'", scenario.getTitle());
+
+        KeywordStepCountVisitor visitor = new KeywordStepCountVisitor();
+        scenario.accept(visitor);
+        int count = visitor.getKeywordStepCount();
+
+        logger.info("Wynik keyword-step-count: {}", count);
+        return Collections.singletonMap("keywordStepCount", count);
     }
 
     /**
