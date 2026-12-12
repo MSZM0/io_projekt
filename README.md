@@ -123,11 +123,11 @@ Błędny JSON w treści żądania kończy się odpowiedzią `400 Bad Request`.
 Wymagania: JDK 11 lub nowszy, Maven.
 
 ```
-mvn package
+mvn clean package
 java -jar target/io-project-architecture-0.1.jar
 ```
 
-`mvn package` kompiluje projekt, tworzy plik jar w katalogu `target/` (nazwa zależy od `artifactId` i wersji w `pom.xml`) oraz generuje dokumentację Javadoc w `target/site/apidocs/index.html`.
+`mvn clean package` kompiluje projekt, tworzy plik jar w katalogu `target/` (nazwa zależy od `artifactId` i wersji w `pom.xml`) oraz generuje dokumentację Javadoc w `target/site/apidocs/index.html`.
 
 ## Dokumentacja projektu
 
