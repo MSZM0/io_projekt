@@ -124,7 +124,7 @@ Wymagania: JDK 11 lub nowszy, Maven.
 
 ```
 mvn clean package
-java -jar target/io-project-architecture-0.1.jar
+java -jar target/scenario-quality-checker-1.0.0.jar
 ```
 
 `mvn clean package` kompiluje projekt, tworzy plik jar w katalogu `target/` (nazwa zależy od `artifactId` i wersji w `pom.xml`) oraz generuje dokumentację Javadoc w `target/site/apidocs/index.html`.
