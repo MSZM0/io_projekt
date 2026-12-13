@@ -1,0 +1,127 @@
+@startuml class-diagram
+' Diagram klas Scenario Quality Checker (Sprint #1, wersja 1.0.0).
+' Generowanie PNG: java -jar plantuml.jar docs/uml/class-diagram.puml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+hide empty members
+
+title Scenario Quality Checker – diagram klas (wzorzec Wizytator)
+
+package "pl.put.poznan.sqc.app" {
+  class ScenarioQualityCheckerApplication <<SpringBootApplication>> {
+    + {static} main(args : String[]) : void
+  }
+}
+
+package "pl.put.poznan.sqc.rest" {
+  class ScenarioController <<RestController>> {
+    - {static} logger : Logger
+    + stepCount(scenario : Scenario) : Map<String, Integer>
+    + keywordStepCount(scenario : Scenario) : Map<String, Integer>
+    + stepsWithoutActor(scenario : Scenario) : Map<String, List<String>>
+    + numberedText(scenario : Scenario) : Map<String, String>
+    + limitLevel(scenario : Scenario, level : int) : Scenario
+  }
+}
+
+package "pl.put.poznan.sqc.model" {
+  class Scenario {
+    - title : String
+    - actors : List<String>
+    - systemActor : String
+    - steps : List<Step>
+    + accept(visitor : ScenarioVisitor) : void
+  }
+
+  class Step {
+    - text : String
+    - steps : List<Step>
+    + Step(text : String)
+    + Step(text : String, steps : List<Step>)
+    + accept(visitor : ScenarioVisitor) : void
+  }
+
+  enum Keyword {
+    IF
+    ELSE
+    FOR_EACH
+    - text : String
+    + {static} detect(stepText : String) : Optional<Keyword>
+    + {static} stripKeyword(stepText : String) : String
+  }
+}
+
+package "pl.put.poznan.sqc.visitor" {
+  interface ScenarioVisitor <<Visitor>> {
+    + visit(scenario : Scenario) : void
+    + visit(step : Step) : void
+    + leave(step : Step) : void
+  }
+
+  class StepCountVisitor {
+    - stepCount : int
+    + getStepCount() : int
+  }
+
+  class KeywordStepCountVisitor {
+    - keywordStepCount : int
+    + getKeywordStepCount() : int
+  }
+
+  class StepsWithoutActorVisitor {
+    - actors : List<String>
+    - stepsWithoutActor : List<String>
+    + getStepsWithoutActor() : List<String>
+  }
+
+  class NumberedTextVisitor {
+    - text : StringBuilder
+    - counters : Deque<Integer>
+    + getNumberedText() : String
+  }
+
+  class LevelLimitVisitor {
+    - maxLevel : int
+    - levels : Map<Step, Integer>
+    - targets : Map<Step, List<Step>>
+    - result : Scenario
+    + LevelLimitVisitor(maxLevel : int)
+    + getResult() : Scenario
+  }
+}
+
+Scenario "1" *-- "0..*" Step : steps
+Step "1" *-- "0..*" Step : steps (pod-scenariusz)
+
+Scenario ..> ScenarioVisitor : accept()
+Step ..> ScenarioVisitor : accept()
+
+ScenarioVisitor <|.. StepCountVisitor
+ScenarioVisitor <|.. KeywordStepCountVisitor
+ScenarioVisitor <|.. StepsWithoutActorVisitor
+ScenarioVisitor <|.. NumberedTextVisitor
+ScenarioVisitor <|.. LevelLimitVisitor
+
+KeywordStepCountVisitor ..> Keyword
+LevelLimitVisitor --> "0..1" Scenario : result
+
+ScenarioController ..> Scenario : JSON <-> model
+ScenarioController ..> StepCountVisitor : <<create>>
+ScenarioController ..> KeywordStepCountVisitor : <<create>>
+ScenarioController ..> StepsWithoutActorVisitor : <<create>>
+ScenarioController ..> NumberedTextVisitor : <<create>>
+ScenarioController ..> LevelLimitVisitor : <<create>>
+
+ScenarioQualityCheckerApplication ..> ScenarioController : skanuje pakiet
+
+note right of ScenarioVisitor
+  Wzorzec Wizytator (DoD 9.1):
+  Scenario.accept() wywołuje visit(scenario),
+  a następnie accept() na każdym kroku;
+  Step.accept() wywołuje visit(step),
+  accept() na pod-krokach i leave(step).
+  leave() ma domyślną, pustą implementację.
+end note
+@enduml
