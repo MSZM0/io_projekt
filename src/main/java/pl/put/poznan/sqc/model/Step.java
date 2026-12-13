@@ -42,7 +42,9 @@ public class Step {
     }
 
     /**
-     * Przyjmuje wizytatora: odwiedza najpierw ten krok, a potem rekurencyjnie jego pod-kroki.
+     * Przyjmuje wizytatora: odwiedza najpierw ten krok, potem rekurencyjnie jego pod-kroki,
+     * a na końcu informuje wizytatora o zakończeniu odwiedzania tego kroku
+     * ({@link ScenarioVisitor#leave(Step)}).
      *
      * @param visitor wizytator
      */
@@ -51,6 +53,7 @@ public class Step {
         for (Step step : steps) {
             step.accept(visitor);
         }
+        visitor.leave(this);
     }
 
     public String getText() {
