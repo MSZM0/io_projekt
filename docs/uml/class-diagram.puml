@@ -24,6 +24,10 @@ package "pl.put.poznan.sqc.rest" {
     + numberedText(scenario : Scenario) : Map<String, String>
     + limitLevel(scenario : Scenario, level : int) : Scenario
   }
+
+  class ScenarioRestExceptionHandler <<RestControllerAdvice>> {
+    + handleUnreadableRequestBody(exception : HttpMessageNotReadableException) : Map<String, String>
+  }
 }
 
 package "pl.put.poznan.sqc.model" {
@@ -79,6 +83,7 @@ package "pl.put.poznan.sqc.visitor" {
   class NumberedTextVisitor {
     - text : StringBuilder
     - counters : Deque<Integer>
+    + leave(step : Step) : void
     + getNumberedText() : String
   }
 
@@ -113,6 +118,8 @@ ScenarioController ..> KeywordStepCountVisitor : <<create>>
 ScenarioController ..> StepsWithoutActorVisitor : <<create>>
 ScenarioController ..> NumberedTextVisitor : <<create>>
 ScenarioController ..> LevelLimitVisitor : <<create>>
+
+ScenarioRestExceptionHandler ..> ScenarioController : błędny JSON -> HTTP 400
 
 ScenarioQualityCheckerApplication ..> ScenarioController : skanuje pakiet
 
