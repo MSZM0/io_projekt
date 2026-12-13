@@ -88,10 +88,32 @@ Wszystkie endpointy przyjmują scenariusz w formacie JSON (metoda `POST`, nagł�
 | `POST /api/scenario/steps-without-actor` | lista kroków, które nie zaczynają się od aktora (słowa kluczowe są pomijane) | `{"stepsWithoutActor": ["Wyświetla się formularz."]}` |
 | `POST /api/scenario/numbered-text` | scenariusz jako tekst z numeracją kroków | `{"numberedText": "Tytuł: Dodanie książki\n..."}` |
 
-Przykładowe wywołanie (z katalogu głównego projektu; w PowerShell zamiast `curl` użyj `curl.exe`):
+### Przykładowe wywołania
+
+Polecenia uruchamiaj z katalogu głównego projektu, przy uruchomionej aplikacji. W PowerShell używaj `curl.exe`.
+
+#### Liczba kroków
 
 ```
-curl -X POST -H "Content-Type: application/json" --data-binary "@docs/examples/dodanie-ksiazki.json" http://localhost:8080/api/scenario/keyword-step-count
+curl.exe -X POST -H "Content-Type: application/json" --data-binary "@docs/examples/dodanie-ksiazki.json" http://localhost:8080/api/scenario/step-count
+```
+
+#### Liczba kroków ze słowami kluczowymi IF / ELSE / FOR EACH
+
+```
+curl.exe -X POST -H "Content-Type: application/json" --data-binary "@docs/examples/dodanie-ksiazki.json" http://localhost:8080/api/scenario/keyword-step-count
+```
+
+#### Kroki, które nie zaczynają się od aktora
+
+```
+curl.exe -X POST -H "Content-Type: application/json" --data-binary "@docs/examples/dodanie-ksiazki.json" http://localhost:8080/api/scenario/steps-without-actor
+```
+
+#### Scenariusz jako tekst z numeracją kroków
+
+```
+curl.exe -X POST -H "Content-Type: application/json" --data-binary "@docs/examples/dodanie-ksiazki.json" http://localhost:8080/api/scenario/numbered-text
 ```
 
 Pole `numberedText` dla przykładu „Dodanie książki” zawiera:
@@ -116,7 +138,13 @@ Aktor systemowy: System
 6. System informuje o poprawnym dodaniu książki.
 ```
 
-Błędny JSON w treści żądania kończy się odpowiedzią `400 Bad Request`.
+#### Błędne żądanie (400 Bad Request)
+
+Błędny JSON w treści żądania kończy się odpowiedzią `400 Bad Request` (flaga `-i` pokazuje status odpowiedzi):
+
+```
+curl.exe -i -X POST -H "Content-Type: application/json" -d "{zly json" http://localhost:8080/api/scenario/step-count
+```
 
 ## Budowanie i uruchomienie
 
