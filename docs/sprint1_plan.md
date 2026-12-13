@@ -1,7 +1,7 @@
 # Plan rozwoju projektu – Sprint #1 (SQC, zespół 4-osobowy)
 
 Cel punktowy: **350–400 pkt** (maksimum dla zespołu ≤ 4 os. to 400).
-Źródła: [sprint1_zasady_oceniania.md](sprint1_zasady_oceniania.md), [product_backlog.md](product_backlog.md), [sprint_backlog.md](sprint_backlog.md).
+Źródła: [sprint1_grading_rules.md](sprint1_grading_rules.md), [product_backlog.md](product_backlog.md), [sprint_backlog.md](sprint_backlog.md).
 
 ## 1. Bilans punktów
 
